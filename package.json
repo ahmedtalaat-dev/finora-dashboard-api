@@ -1,0 +1,29 @@
+{
+  "name": "finora-dashboard-api",
+  "version": "1.0.0",
+  "description": "**The backend powering Finora – Your Finance, Under Control.**",
+  "main": "index.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ahmedtalaat-dev/finora-dashboard-api.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ahmedtalaat-dev/finora-dashboard-api/issues"
+  },
+  "homepage": "https://github.com/ahmedtalaat-dev/finora-dashboard-api#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "tsx": "^4.23.16"
+  }
+}
