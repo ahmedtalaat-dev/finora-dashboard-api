@@ -1,13 +1,28 @@
-import app from "./app.js";
+import { createApp } from "./app.js";
+import { connectDatabase, disconnectDatabase } from "./config/database.js";
+import { env } from "./config/env.js";
 
-const PORT = process.env.PORT || 5000;
+async function bootstrap(): Promise<void> {
+  await connectDatabase();
 
-const server = app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
-});
+  const app = createApp();
+  const server = app.listen(env.PORT, () => {
+    console.log(`Finora backend listening on http://localhost:${env.PORT}`);
+  });
 
-// Handle unexpected errors
-server.on("error", (error) => {
-  console.error("Server error:", error);
+  const shutdown = async (signal: string) => {
+    console.log({ signal }, "Shutting down Finora backend");
+    server.close(async () => {
+      await disconnectDatabase();
+      process.exit(0);
+    });
+  };
+
+  process.on("SIGINT", () => void shutdown("SIGINT"));
+  process.on("SIGTERM", () => void shutdown("SIGTERM"));
+}
+
+bootstrap().catch((err) => {
+  console.error({ err }, "Failed to start Finora backend");
   process.exit(1);
 });
