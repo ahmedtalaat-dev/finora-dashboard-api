@@ -1,25 +1,47 @@
-import express, { type Application, type Request, type Response } from "express";
+import cookieParser from "cookie-parser";
+import cors from "cors";
+import express from "express";
+import helmet from "helmet";
+import { env } from "./config/env.js";
 
-const app: Application = express();
+export function createApp() {
+  const app = express();
 
-// Middlewares
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+  app.set("trust proxy", 1);
 
-// Health check route
-app.get("/", (_req: Request, res: Response) => {
-  res.status(200).json({
-    success: true,
-    message: "API is running successfully!",
+  app.use(helmet());
+
+  const allowedOrigins = new Set(
+    env.FRONTEND_URL.split(",")
+      .map((o) => o.trim())
+      .filter(Boolean),
+  );
+
+  app.use(
+    cors({
+      origin(origin, callback) {
+        if (!origin || allowedOrigins.has(origin)) {
+          callback(null, true);
+        } else {
+          callback(new Error("Origin not allowed by CORS"));
+        }
+      },
+      credentials: true,
+      methods: ["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
+      allowedHeaders: ["Content-Type", "Authorization"],
+    }),
+  );
+
+  app.use(express.json({ limit: "1mb" }));
+  app.use(express.urlencoded({ extended: false, limit: "1mb" }));
+  app.use(cookieParser());
+
+  app.get("/api/v1/health", (_req, res) => {
+    res.status(200).json({
+      success: true,
+      data: { status: "ok", service: "finora-backend" },
+    });
   });
-});
 
-// 404 handler
-app.use((_req: Request, res: Response) => {
-  res.status(404).json({
-    success: false,
-    message: "Route not found",
-  });
-});
-
-export default app;
+  return app;
+}
