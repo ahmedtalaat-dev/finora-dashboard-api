@@ -4,6 +4,11 @@ import express from "express";
 import helmet from "helmet";
 import { env } from "./config/env.js";
 
+// Import routes
+import { authRoutes } from "./modules/auth/authRoutes.js";
+import { userRoutes } from "./modules/users/userRoutes.js";
+import { apiRateLimiter } from "./middlewares/rateLimiterMiddleware.js";
+
 export function createApp() {
   const app = express();
 
@@ -42,6 +47,11 @@ export function createApp() {
       data: { status: "ok", service: "finora-backend" },
     });
   });
+
+  app.use("/api/v1", apiRateLimiter);
+
+  app.use("/api/v1/auth", authRoutes);
+  app.use("/api/v1/users", userRoutes);
 
   return app;
 }
