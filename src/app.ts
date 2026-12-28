@@ -9,6 +9,7 @@ import { authRoutes } from "./modules/auth/authRoutes.js";
 import { userRoutes } from "./modules/users/userRoutes.js";
 import { categoryRoutes } from "./modules/categories/categoryRoutes.js";
 import { transactionRoutes } from "./modules/transactions/transactionRoutes.js";
+import { subscriptionRoutes } from "./modules/subscriptions/subscriptionRoutes.js";
 
 import { apiRateLimiter } from "./middlewares/rateLimiterMiddleware.js";
 
@@ -57,6 +58,7 @@ export function createApp() {
   app.use("/api/v1/users", userRoutes);
   app.use("/api/v1/categories", categoryRoutes);
   app.use("/api/v1/transactions", transactionRoutes);
+  app.use("/api/v1/subscriptions", subscriptionRoutes);
 
   return app;
 }
