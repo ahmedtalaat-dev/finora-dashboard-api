@@ -13,6 +13,7 @@ import { subscriptionRoutes } from "./modules/subscriptions/subscriptionRoutes.j
 import { goalRoutes } from "./modules/goals/goalRoutes.js";
 import { notificationRoutes } from "./modules/notifications/notificationRoutes.js";
 import { debtRoutes } from "./modules/debts/debtRoutes.js";
+import { insightsRoutes } from "./modules/insights/insightsRoutes.js";
 
 import { apiRateLimiter } from "./middlewares/rateLimiterMiddleware.js";
 
@@ -65,6 +66,7 @@ export function createApp() {
   app.use("/api/v1/goals", goalRoutes);
   app.use("/api/v1/notifications", notificationRoutes);
   app.use("/api/v1/debts", debtRoutes);
+  app.use("/api/v1/insights", insightsRoutes);
 
   return app;
 }
